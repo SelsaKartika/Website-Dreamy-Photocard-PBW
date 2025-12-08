@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Photocard - Dreamy</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #F7F7F7;
+            margin: 0;
+        }
+
+        header {
+            background: #9FA8DA;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+        }
+
+        header a {
+            color: white;
+            font-size: 22px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            text-align: center;
+            padding: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .product-card h3 {
+            font-size: 14px;
+            margin: 10px 0;
+        }
+
+        .product-card p {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .product-card button {
+            background: #9FA8DA;
+            border: none;
+            color: white;
+            padding: 8px 10px;
+            width: 100%;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .product-card button:hover {
+            background: #7986CB;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="LandingPage.html">⬅</a>
+        <h3>Dreamy Photocard Shop</h3>
+        <a href="checkout.html">🛒</a>
+    </header>
+
+    <div class="container">
+        <h2>Daftar Photocard</h2>
+
+        <div class="product-grid">
+
+            <!-- PRODUK 1 -->
+            <div class="product-card">
+                <img src="Dreamscape Album.jpg" alt="NCT DREAM Dreamscape">
+                <h3>NCT DREAM [DREAMSCAPE]</h3>
+                <p>Rp 650.000</p>
+                <button onclick="addToCart('NCT DREAM [DREAMSCAPE]', 650000)">+ Keranjang</button>
+            </div>
+
+            <!-- PRODUK 2 -->
+            <div class="product-card">
+                <img src="Go Back To The Future Album.jpg" alt="GBTTF">
+                <h3>NCT DREAM [GBTTF]</h3>
+                <p>Rp 820.000</p>
+                <button onclick="addToCart('NCT DREAM [GBTTF]', 820000)">+ Keranjang</button>
+            </div>
+
+            <!-- PRODUK 3 -->
+            <div class="product-card">
+                <img src="I\'LL LIKE YOU.jpg" alt="ILLIT LIKE YOU">
+                <h3>ILLIT [I'LL LIKE YOU]</h3>
+                <p>Rp 380.800</p>
+                <button onclick="addToCart('ILLIT [I\'LL LIKE YOU]', 380800)">+ Keranjang</button>
+            </div>
+
+            <!-- PRODUK 4 -->
+            <div class="product-card">
+                <img src="SuperRealMe.jpg" alt="ILLIT Super Real Me">
+                <h3>ILLIT [SUPER REAL ME]</h3>
+                <p>Rp 860.800</p>
+                <button onclick="addToCart('ILLIT [SUPER REAL ME]', 860800)">+ Keranjang</button>
+            </div>
+
+            <!-- PRODUK 5 -->
+            <div class="product-card">
+                <img src="DAYDREAM.jpg" alt="DAYDREAM">
+                <h3>ENHYPEN [DAYDREAM]</h3>
+                <p>Rp 710.000</p>
+                <button onclick="addToCart('ENHYPEN [DAYDREAM]', 710000)">+ Keranjang</button>
+            </div>
+
+            <!-- PRODUK 6 -->
+            <div class="product-card">
+                <img src="ROMANCEUNTOLD.jpg" alt="Romance Untold">
+                <h3>ENHYPEN [ROMANCE : UNTOLD]</h3>
+                <p>Rp 610.000</p>
+                <button onclick="addToCart('ENHYPEN [ROMANCE : UNTOLD]', 610000)">+ Keranjang</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function addToCart(name, price) {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            let existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ name, price, qty: 1 });
+            }
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+            alert("Ditambahkan ke keranjang!");
+        }
+    </script>
+
+</body>
+</html>

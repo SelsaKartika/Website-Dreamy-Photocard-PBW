@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Admin - CRUD Photocard</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #EDE7F6;
+        margin: 0;
+        padding: 0;
+    }
+
+    header {
+        background: #7E57C2;
+        color: white;
+        padding: 15px;
+        text-align: center;
+        font-size: 22px;
+        font-weight: bold;
+    }
+
+    .container {
+        width: 90%;
+        margin: 20px auto;
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 15px;
+        color: #5E35B1;
+    }
+
+    label {
+        font-weight: bold;
+        display: block;
+        margin: 8px 0 4px;
+    }
+
+    input, button {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        margin-bottom: 12px;
+        font-size: 14px;
+    }
+
+    button {
+        background: #9575CD;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    button:hover {
+        background: #7E57C2;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+        font-size: 14px;
+    }
+
+    table, th, td {
+        border: 1px solid #ddd;
+    }
+
+    th {
+        background: #D1C4E9;
+        padding: 10px;
+        text-align: center;
+    }
+
+    td {
+        padding: 8px;
+        text-align: center;
+    }
+
+    img {
+        width: 55px;
+        height: 55px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .action-btn {
+        padding: 6px 10px;
+        border: none;
+        cursor: pointer;
+        color: white;
+        border-radius: 6px;
+    }
+
+    .edit {
+        background: #42A5F5;
+    }
+
+    .delete {
+        background: #E53935;
+    }
+
+    .top-buttons {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+    }
+
+    .back-btn {
+        background: #AB47BC;
+        width: auto;
+        padding: 8px 14px;
+    }
+
+    .logout-btn {
+        background: #D32F2F;
+        width: auto;
+        padding: 8px 14px;
+    }
+</style>
+
+</head>
+<body>
+
+<header>DASHBOARD ADMIN</header>
+
+<div class="container">
+    
+    <div class="top-buttons">
+        <button class="back-btn" onclick="goToAdminProfile()">⬅ Profile Admin</button>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <h2>CRUD PHOTOCARD</h2>
+
+    <label>Nama Photocard</label>
+    <input type="text" id="name">
+
+    <label>Harga</label>
+    <input type="number" id="price">
+
+    <label>Link Gambar</label>
+    <input type="text" id="image">
+
+    <button onclick="addProduct()">Tambah Photocard</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Gambar</th>
+                <th>Nama</th>
+                <th>Harga</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody id="productTable"></tbody>
+    </table>
+</div>
+
+<script>
+// Cek Role - jika bukan admin ➜ balik ke login
+let currentUser = JSON.parse(localStorage.getItem("loggedUser"));
+if (!currentUser || currentUser.role !== "admin") {
+    alert("Akses ditolak! Admin Only!");
+    window.location.href = "login.html";
+}
+
+// Ambil data produk dari localStorage
+let products = JSON.parse(localStorage.getItem("products")) || [];
+
+function saveProducts() {
+    localStorage.setItem("products", JSON.stringify(products));
+}
+
+function loadTable() {
+    let table = document.getElementById("productTable");
+    table.innerHTML = "";
+
+    products.forEach((prod, index) => {
+        table.innerHTML += `
+        <tr>
+            <td><img src="${prod.image}"></td>
+            <td>${prod.name}</td>
+            <td>Rp ${prod.price}</td>
+            <td>
+                <button class="action-btn edit" onclick="editProduct(${index})">Edit</button>
+                <button class="action-btn delete" onclick="deleteProduct(${index})">Hapus</button>
+            </td>
+        </tr>
+        `;
+    });
+}
+
+function addProduct() {
+    let name = document.getElementById("name").value;
+    let price = document.getElementById("price").value;
+    let image = document.getElementById("image").value;
+
+    if (name === "" || price === "" || image === "") {
+        alert("Isi semua field!");
+        return;
+    }
+
+    products.push({ name, price, image });
+    saveProducts();
+    loadTable();
+
+    document.getElementById("name").value = "";
+    document.getElementById("price").value = "";
+    document.getElementById("image").value = "";
+}
+
+function deleteProduct(index) {
+    if (confirm("Yakin hapus photocard?")) {
+        products.splice(index, 1);
+        saveProducts();
+        loadTable();
+    }
+}
+
+function editProduct(index) {
+    let newName = prompt("Edit Nama:", products[index].name);
+    let newPrice = prompt("Edit Harga:", products[index].price);
+    let newImage = prompt("Edit Image URL:", products[index].image);
+
+    if (newName && newPrice && newImage) {
+        products[index] = { name: newName, price: newPrice, image: newImage };
+        saveProducts();
+        loadTable();
+    }
+}
+
+function goToAdminProfile() {
+    window.location.href = "profile-admin.html";
+}
+
+function logout() {
+    localStorage.removeItem("loggedUser");
+    window.location.href = "login.html";
+}
+
+loadTable();
+</script>
+
+</body>
+</html>

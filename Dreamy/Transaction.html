@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transaksi Photocard</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #A9AEE6;
+        margin: 0;
+        padding: 20px;
+    }
+    .container {
+        background: white;
+        border-radius: 15px;
+        padding: 20px;
+        max-width: 400px;
+        margin: auto;
+    }
+    h2 {
+        text-align: center;
+        color: #4b4bbf; 
+    }
+    .item-box {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #eee;
+        padding: 10px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+    }
+    button {
+        background: #6E74D8;
+        border: none;
+        padding: 10px;
+        width: 100%;
+        border-radius: 10px;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    button:hover {
+        opacity: .8;
+    }
+</style>
+</head>
+
+<body>
+<div class="container">
+    <h2>Keranjang Transaksi</h2>
+
+    <div class="item-box">
+        <p>Photocard Jungkook</p>
+        <input type="number" min="1" value="1" style="width: 60px;">
+    </div>
+
+    <div class="item-box">
+        <p>Photocard V</p>
+        <input type="number" min="1" value="1" style="width: 60px;">
+    </div>
+
+    <button onclick="window.location.href='Checkout.html'">Lanjut Pembayaran</button>
+</div>
+</body>
+</html>
