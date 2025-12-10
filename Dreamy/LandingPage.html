@@ -60,33 +60,24 @@
             align-items: center;
         }
 
-        /* HERO SECTION */
-        .hero-section {
-            width: 100%;
-            margin: 0;
-            padding: 0;
-        }
-
+        /* HERO */
         .hero-image {
             width: 100%;
-            height: 280px; /* ukuran mendekati header twitter */
-            overflow: hidden; 
-            border-radius: 10px; /* opsional */
+            height: 280px;
+            overflow: hidden;
         }
 
         .hero-image img {
             width: 100%;
             height: 100%;
-            object-fit: cover; /* crop otomatis rapi */
-            object-position: center; /* fokus ke tengah */
-            display: block;
-    }
+            object-fit: cover;
+        }
 
-        /* ARTIST CIRCLE */
+        /* ARTIST */
         .artist-section {
             padding: 30px 20px;
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
             gap: 25px;
             max-width: 1200px;
             margin: 0 auto;
@@ -104,12 +95,11 @@
             margin: 0 auto;
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
             cursor: pointer;
-            transition: 0.3s;
+            transition: 0.3s ease;
         }
 
         .artist-card:hover {
             transform: scale(1.12);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.20);
         }
 
         .artist-card img {
@@ -124,13 +114,12 @@
             font-size: 24px;
             font-weight: bold;
             text-transform: uppercase;
-            letter-spacing: 1px;
             color: #444;
             max-width: 1200px;
             margin: 0 auto;
         }
 
-        /* ALBUM GRID */
+        /* PRODUCT GRID */
         .album-grid {
             padding: 0 20px 40px;
             display: grid;
@@ -150,17 +139,11 @@
 
         .album-card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-        }
-
-        .album-image {
-            height: 200px;
-            overflow: hidden;
         }
 
         .album-image img {
             width: 100%;
-            height: 100%;
+            height: 200px;
             object-fit: cover;
         }
 
@@ -172,7 +155,6 @@
             font-size: 14px;
             color: #666;
             margin-bottom: 6px;
-            line-height: 1.4;
         }
 
         .album-price {
@@ -184,24 +166,19 @@
         /* RESPONSIVE */
         @media (max-width: 768px) {
             .artist-section {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(3, 1fr);
             }
 
             .album-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
-
-        .profile-icon {
-                font-size: 22px;
-                text-decoration: none;
-                color: black;
-        }
     </style>
 </head>
 
 <body>
 
+    <!-- HEADER -->
     <header class="header">
         <div class="menu-icon">☰</div>
 
@@ -217,24 +194,52 @@
     </header>
 
     <!-- HERO -->
-    <section class="hero-section">
-        <div class="hero-image">
-            <img src="Iklan.jpg" alt="Advertisement Banner">
-        </div>
+    <section class="hero-image">
+        <img src="Iklan.jpg" alt="Banner">
     </section>
 
-    <!-- ARTIST SECTION -->
+    <!-- ARTIST -->
     <section class="artist-section">
-        <div class="artist-card"><img src="NCT section.jpg" alt="NCT DREAM"></div>
-        <div class="artist-card"><img src="Lesserafim Section.jpg" alt="LESSERAFIM"></div>
-        <div class="artist-card"><img src="ILLIT Section.jpg" alt="ILLIT"></div>
-        <div class="artist-card"><img src="ENHYPEN section.jpg" alt="ENHYPEN"></div>
+
+        <a href="artist-nctdream.html" class="artist-card">
+            <img src="NCT section.jpg" alt="">
+        </a>
+
+        <a href="artist-lesserafim.html" class="artist-card">
+            <img src="Lesserafim Section.jpg" alt="">
+        </a>
+
+        <a href="artist-illit.html" class="artist-card">
+            <img src="ILLIT Section.jpg" alt="">
+        </a>
+
+        <a href="artist-enhypen.html" class="artist-card">
+            <img src="ENHYPEN section.jpg" alt="">
+        </a>
+
+        <a href="artist-jennie.html" class="artist-card">
+            <img src="Jennie Section.jpg" alt="">
+        </a>
+
+        <a href="artist-rose.html" class="artist-card">
+            <img src="Rose Section.jpg" alt="">
+        </a>
+
+        <a href="artist-kiiikiii.html" class="artist-card">
+            <img src="KiiiKiii Section.jpg" alt="">
+        </a>
+
+        <a href="artist-jisoo.html" class="artist-card">
+            <img src="Jiso Section.jpg" alt="">
+        </a>
+
     </section>
 
-    <!-- LATEST PHOTOCARD -->
-    <div id="latest-photocard" class="section-title">LATEST PHOTOCARD</div>
+    <!-- LATEST -->
+    <div class="section-title">LATEST PHOTOCARD</div>
 
     <section class="album-grid">
+
         <div class="album-card">
             <div class="album-image"><img src="Dreamscape Album.jpg"></div>
             <div class="album-info">
@@ -284,42 +289,44 @@
         </div>
 
         <div class="album-card">
-            <div class="album-image"><img src="DAYDREAM.jpg"></div>
-            <div class="album-info">
-                <div class="album-title">ENHYPEN [DAYDREAM]</div>
-                <div class="album-price">Rp 710.000</div>
-            </div>
-        </div>
-
-        <div class="album-card">
-            <div class="album-image"><img src="ROMANCEUNTOLD.jpg"></div>
-            <div class="album-info">
-                <div class="album-title">ENHYPEN [ROMANCE : UNTOLD]</div>
-                <div class="album-price">Rp 610.000</div>
-            </div>
-        </div>
-
-         <div class="album-card">
             <div class="album-image"><img src="CRAZY.jpg"></div>
             <div class="album-info">
                 <div class="album-title">LESSERAFIM [CRAZY]</div>
-                <div class="album-price">Rp 910.000</div>
+                <div class="album-price">Rp 540.000</div>
             </div>
         </div>
 
         <div class="album-card">
-            <div class="album-image"><img src="LooseEN.jpg"></div>
+            <div class="album-image"><img src="DAYDREAM.jpg"></div>
             <div class="album-info">
-                <div class="album-title">ENHYPEN [LOOSE]</div>
-                <div class="album-price">Rp 210.000</div>
+                <div class="album-title">ENHYPEN [DAYDREAM]</div>
+                <div class="album-price">Rp 840.000</div>
             </div>
         </div>
+
+        <div class="album-card">
+            <div class="album-image"><img src="JennieY&M.jpg"></div>
+            <div class="album-info">
+                <div class="album-title">JENNIE [YOU & ME]</div>
+                <div class="album-price">Rp 890.000</div>
+            </div>
+        </div>
+
+        <div class="album-card">
+            <div class="album-image"><img src="ROSE GONE.jpg"></div>
+            <div class="album-info">
+                <div class="album-title">ROSÉ [GONE]</div>
+                <div class="album-price">Rp 890.000</div>
+            </div>
+        </div>
+
     </section>
 
     <!-- BEST SELLER -->
-    <div id="best-seller" class="section-title">BEST SELLER</div>
+    <div class="section-title">BEST SELLER</div>
 
     <section class="album-grid">
+
         <div class="album-card">
             <div class="album-image"><img src="LooseEN.jpg"></div>
             <div class="album-info">
@@ -327,14 +334,20 @@
                 <div class="album-price">Rp 210.000</div>
             </div>
         </div>
-        </div>
 
-        </div>
-         <div class="album-card">
+        <div class="album-card">
             <div class="album-image"><img src="SuperRealMe.jpg"></div>
             <div class="album-info">
                 <div class="album-title">ILLIT [SUPER REAL ME]</div>
                 <div class="album-price">Rp 860.800</div>
+            </div>
+        </div>
+
+        <div class="album-card">
+            <div class="album-image"><img src="ROSE GONE.jpg"></div>
+            <div class="album-info">
+                <div class="album-title">ROSÉ [GONE]</div>
+                <div class="album-price">Rp 890.000</div>
             </div>
         </div>
 
@@ -354,13 +367,6 @@
             </div>
         </div>
 
-        <div class="album-card">
-            <div class="album-image"><img src="Go Back To The Future Album.jpg"></div>
-            <div class="album-info">
-                <div class="album-title">NCT DREAM [GBTTF]</div>
-                <div class="album-price">Rp 820.000</div>
-            </div>
-        </div>
     </section>
 
 </body>
