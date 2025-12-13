@@ -168,34 +168,56 @@ const products = {
     nctdream_chenle_beatitup:{img:"CHENLE 1.jpg",title:"NCT DREAM CHENLE Beat It Up",price:"Rp 215.000"}
 };
 
-/* ================= RENDER PRODUK ================= */
+/* ================= RENDER ================= */
 const id = new URLSearchParams(window.location.search).get("id");
 const product = products[id];
 const content = document.getElementById("content");
 
 content.innerHTML = product ? `
-    <div class="product-img"><img src="${product.img}" alt="${product.title}"></div>
+    <div class="product-img"><img src="${product.img}"></div>
     <div class="title">${product.title}</div>
     <div class="price">${product.price}</div>
     <div class="desc-title">Informasi Produk</div>
     <ul class="info-list">${infoText.map(i=>`<li>${i}</li>`).join("")}</ul>
     <div class="buttons">
-        <button class="btn-cart" onclick="requireLogin('cart')">🛒 Tambah ke Keranjang</button>
-        <button class="btn-buy" onclick="requireLogin('buy')">Beli Sekarang</button>
+        <button class="btn-cart" onclick="addToCart()">🛒 Tambah ke Keranjang</button>
+        <button class="btn-buy" onclick="buyNow()">Beli Sekarang</button>
     </div>
 ` : `<div class="not-found">Produk tidak ditemukan.</div>`;
 
-/* ================= LOGIN CHECK ================= */
-function requireLogin(action){
+/* ================= CART FUNCTION (FIXED) ================= */
+function addToCart(){
     const user = JSON.parse(localStorage.getItem("currentUser"));
     if(!user){
         localStorage.setItem("redirectAfterLogin", window.location.href);
-        alert("Silakan login terlebih dahulu.");
         window.location.href = "login.html";
         return;
     }
 
-    alert(action === "cart" ? "Produk ditambahkan ke keranjang!" : "Lanjut ke pembayaran...");
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let item = cart.find(p => p.id === id);
+
+    const priceNumber = Number(product.price.replace(/\D/g,""));
+
+    if(item){
+        item.qty++;
+    }else{
+        cart.push({
+            id,
+            title: product.title,
+            price: priceNumber,
+            img: product.img,
+            qty: 1
+        });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert("Produk berhasil ditambahkan ke keranjang");
+}
+
+function buyNow(){
+    addToCart();
+    window.location.href = "cart.html";
 }
 </script>
 

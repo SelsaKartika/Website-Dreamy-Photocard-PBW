@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile - Dreamy</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#111;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+.profile-wrapper{
+    background:#fff;
+    width:420px;
+    border-radius:20px;
+    overflow:hidden;
+}
+.profile-header{
+    padding:30px 20px 20px;
+    text-align:center;
+}
+.profile-header h2{
+    margin:10px 0;
+}
+.avatar{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid #ddd;
+}
+.profile-menu{
+    padding:10px 20px 20px;
+}
+.menu-item{
+    background:#eee;
+    padding:14px 15px;
+    border-radius:10px;
+    margin-bottom:12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    cursor:pointer;
+    font-size:14px;
+}
+.menu-item span{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+.menu-item:hover{
+    background:#e0e0e0;
+}
+.verified{
+    background:#f1f7f1;
+    color:#2e7d32;
+}
+.signout{
+    margin:20px;
+    padding:12px;
+    border:none;
+    width:calc(100% - 40px);
+    border-radius:25px;
+    background:#A9AEE6;
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+}
+.admin-btn{
+    background:#5865D9;
+    margin-bottom:10px;
+}
+.footer{
+    height:40px;
+    background:#A9AEE6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="profile-wrapper">
+
+    <div class="profile-header">
+        <h3>My profile</h3>
+        <img src="profile.jpg" class="avatar" alt="Avatar">
+        <h2 id="username">User</h2>
+        <p id="email">email@email.com</p>
+    </div>
+
+    <div class="profile-menu">
+
+        <div class="menu-item" onclick="openInfo()">
+            <span>👤 Personal Info</span>
+            ➤
+        </div>
+
+        <div class="menu-item" onclick="openOrders()">
+            <span>📦 My Orders</span>
+            ➤
+        </div>
+
+        <div class="menu-item verified">
+            <span>📧 Your email is verified</span>
+        </div>
+
+    </div>
+
+    <button class="signout admin-btn" id="adminBtn" onclick="openAdmin()" style="display:none">
+        Dashboard Admin
+    </button>
+
+    <button class="signout" onclick="logout()">Sign Out</button>
+
+    <div class="footer"></div>
+</div>
+
+<script>
+/* ================= LOGIN CHECK ================= */
+const user = JSON.parse(localStorage.getItem("currentUser"));
+if(!user){
+    window.location.href = "login.html";
+}
+
+/* ================= LOAD USER ================= */
+document.getElementById("username").innerText = user.username || "User";
+document.getElementById("email").innerText = user.email;
+
+/* ================= ADMIN ================= */
+if(user.role === "admin"){
+    document.getElementById("adminBtn").style.display = "block";
+}
+
+/* ================= MENU ACTION ================= */
+function openInfo(){
+    alert("Personal Info\n\nEmail: " + user.email);
+}
+
+function openOrders(){
+    window.location.href = "orders.html";
+}
+
+function openAdmin(){
+    window.location.href = "dashboard-admin.html";
+}
+
+/* ================= LOGOUT ================= */
+function logout(){
+    localStorage.removeItem("currentUser");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,101 +1,109 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register - Dreamy Photocard</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #A9AEE6;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-        }
-        .reg-container {
-            background: white;
-            padding: 25px;
-            width: 300px;
-            border-radius: 10px;
-            text-align: center;
-        }
-        .reg-container h2 {
-            margin-bottom: 15px;
-            color: #333;
-        }
-        input {
-            width: 90%;
-            padding: 10px;
-            margin: 8px 0;
-            border-radius: 6px;
-            border: 1px solid #bbb;
-            font-size: 14px;
-        }
-        button {
-            width: 95%;
-            padding: 10px;
-            margin-top: 10px;
-            background: #5865D9;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        button:hover {
-            background: #4650b8;
-        }
-        a {
-            text-decoration: none;
-            display: block;
-            margin-top: 10px;
-            font-size: 14px;
-            color: #333;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register - Dreamy Photocard</title>
+
+<style>
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#A9AEE6;
+    margin:0;
+    font-family:Arial,sans-serif
+}
+.register-container{
+    background:#fff;
+    padding:30px;
+    width:340px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 5px 20px rgba(0,0,0,.2)
+}
+h2{margin-bottom:20px}
+input{
+    width:92%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:8px;
+    border:1px solid #bbb
+}
+button{
+    width:100%;
+    padding:12px;
+    background:#5865D9;
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer
+}
+button:hover{background:#4650b8}
+a{
+    display:block;
+    margin-top:12px;
+    font-size:14px;
+    color:#333;
+    text-decoration:none
+}
+</style>
 </head>
+
 <body>
 
-<div class="reg-container">
+<div class="register-container">
     <h2>Register</h2>
-    <input type="text" id="username" placeholder="Username" required>
+
+    <input type="text" id="username" placeholder="Nama Lengkap" required>
     <input type="email" id="email" placeholder="Email" required>
     <input type="password" id="password" placeholder="Password" required>
 
-    <button onclick="registerUser()">Daftar</button>
+    <button onclick="registerUser()">Register</button>
 
     <a href="login.html">Sudah punya akun? Login</a>
 </div>
 
 <script>
-function registerUser() {
-    let user = {
-        username: document.getElementById("username").value.trim(),
-        email: document.getElementById("email").value.trim(),
-        password: document.getElementById("password").value.trim(),
-        role: "user" 
-    };
+function registerUser(){
+    const username = document.getElementById("username").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
 
-    if (!user.username || !user.email || !user.password) {
-        alert("Semua kolom harus diisi!");
+    if(!username || !email || !password){
+        alert("Semua field wajib diisi");
         return;
     }
 
     let users = JSON.parse(localStorage.getItem("users")) || [];
 
-    // Cek email sudah terdaftar
-    if (users.some(u => u.email === user.email)) {
-        alert("Email sudah digunakan!");
+    // CEK EMAIL DUPLIKAT
+    if(users.some(u => u.email === email)){
+        alert("Email sudah terdaftar");
         return;
     }
 
-    users.push(user);
+    const newUser = {
+        username,
+        email,
+        password,
+        role: "user"
+    };
+
+    users.push(newUser);
     localStorage.setItem("users", JSON.stringify(users));
 
-    alert("Registrasi berhasil! Silakan login.");
-    window.location.href = "login.html";
+    // AUTO LOGIN
+    localStorage.setItem("currentUser", JSON.stringify(newUser));
+
+    alert("Registrasi berhasil!");
+
+    // REDIRECT KE HALAMAN SEBELUMNYA
+    const redirect = localStorage.getItem("redirectAfterLogin") || "landingpage.html";
+    localStorage.removeItem("redirectAfterLogin");
+    window.location.href = redirect;
 }
 </script>
 

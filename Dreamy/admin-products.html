@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Produk - Dreamy</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f5f5f5
+}
+.sidebar{
+    width:220px;
+    background:#9FA8DA;
+    position:fixed;
+    top:0;bottom:0;
+    padding:20px;
+    color:#333
+}
+.sidebar h3{margin-bottom:20px}
+.sidebar a{
+    display:block;
+    padding:10px;
+    color:#333;
+    text-decoration:none;
+    border-radius:8px;
+    margin-bottom:6px
+}
+.sidebar a:hover{background:#e0e0ff}
+
+.content{
+    margin-left:240px;
+    padding:25px
+}
+.card{
+    background:#fff;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 4px 15px rgba(0,0,0,.1)
+}
+input{
+    width:100%;
+    padding:10px;
+    margin-bottom:10px;
+    border-radius:8px;
+    border:1px solid #ccc
+}
+button{
+    padding:10px 18px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer
+}
+.btn-add{background:#5865D9;color:white}
+.btn-del{background:#e74c3c;color:white}
+.btn-edit{background:#f39c12;color:white}
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px
+}
+th,td{
+    border-bottom:1px solid #eee;
+    padding:10px;
+    text-align:left
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h3>Admin Dreamy</h3>
+    <a href="admin-dashboard.html">Dashboard</a>
+    <a href="admin-orders.html">Pesanan</a>
+    <a href="admin-products.html"><b>Produk</b></a>
+    <a href="#" onclick="logout()">Logout</a>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+    <div class="card">
+        <h2>Manajemen Produk</h2>
+
+        <input id="pid" placeholder="ID Produk (unik)">
+        <input id="ptitle" placeholder="Nama Produk">
+        <input id="pprice" type="number" placeholder="Harga">
+        <input id="pimg" placeholder="Nama File Gambar">
+
+        <button class="btn-add" onclick="addProduct()">Tambah / Update Produk</button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nama</th>
+                    <th>Harga</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="productList"></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+// ================= AUTH CHECK =================
+const user = JSON.parse(localStorage.getItem("currentUser"));
+if(!user || user.role !== "admin"){
+    alert("Akses ditolak");
+    window.location.href = "login.html";
+}
+
+// ================= DATA =================
+let products = JSON.parse(localStorage.getItem("adminProducts")) || [];
+
+// ================= RENDER =================
+function render(){
+    const list = document.getElementById("productList");
+    list.innerHTML = products.map((p,i)=>`
+        <tr>
+            <td>${p.id}</td>
+            <td>${p.title}</td>
+            <td>Rp ${p.price.toLocaleString("id-ID")}</td>
+            <td>
+                <button class="btn-edit" onclick="editProduct(${i})">Edit</button>
+                <button class="btn-del" onclick="deleteProduct(${i})">Hapus</button>
+            </td>
+        </tr>
+    `).join("");
+}
+render();
+
+// ================= CRUD =================
+function addProduct(){
+    const id = pid.value.trim();
+    const title = ptitle.value.trim();
+    const price = Number(pprice.value);
+    const img = pimg.value.trim();
+
+    if(!id || !title || !price || !img){
+        alert("Lengkapi data");
+        return;
+    }
+
+    const index = products.findIndex(p=>p.id===id);
+    if(index >= 0){
+        products[index] = {id,title,price,img};
+    }else{
+        products.push({id,title,price,img});
+    }
+
+    save();
+    clearForm();
+}
+
+function editProduct(i){
+    pid.value = products[i].id;
+    ptitle.value = products[i].title;
+    pprice.value = products[i].price;
+    pimg.value = products[i].img;
+}
+
+function deleteProduct(i){
+    if(confirm("Hapus produk ini?")){
+        products.splice(i,1);
+        save();
+    }
+}
+
+function save(){
+    localStorage.setItem("adminProducts", JSON.stringify(products));
+    render();
+}
+
+function clearForm(){
+    pid.value = ptitle.value = pprice.value = pimg.value = "";
+}
+
+function logout(){
+    localStorage.removeItem("currentUser");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

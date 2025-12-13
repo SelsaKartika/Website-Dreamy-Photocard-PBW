@@ -41,7 +41,13 @@ button{
     cursor:pointer
 }
 button:hover{background:#4650b8}
-a{font-size:14px;color:#333;margin-top:12px;display:inline-block}
+a{
+    font-size:14px;
+    color:#333;
+    margin-top:12px;
+    display:inline-block;
+    text-decoration:none
+}
 </style>
 </head>
 
@@ -50,15 +56,15 @@ a{font-size:14px;color:#333;margin-top:12px;display:inline-block}
 <div class="login-container">
     <h2>Login</h2>
 
-    <input type="email" id="email" placeholder="Email" required>
-    <input type="password" id="password" placeholder="Password" required>
+    <input type="email" id="email" placeholder="Email" autocomplete="username">
+    <input type="password" id="password" placeholder="Password" autocomplete="current-password">
 
     <button onclick="loginUser()">Login</button>
     <a href="register.html">Belum punya akun? Register</a>
 </div>
 
 <script>
-// DEFAULT ADMIN
+// ================= DEFAULT ADMIN =================
 const defaultAdmin = {
     username: "Admin",
     email: "admin@dreamy.com",
@@ -66,14 +72,24 @@ const defaultAdmin = {
     role: "admin"
 };
 
-// INIT USERS (pertama kali buka website)
-if(!localStorage.getItem("users")){
-    localStorage.setItem("users", JSON.stringify([defaultAdmin]));
+// ================= INIT USERS =================
+let users = JSON.parse(localStorage.getItem("users")) || [];
+
+// pastikan admin tidak dobel
+if(!users.some(u => u.email === defaultAdmin.email)){
+    users.push(defaultAdmin);
+    localStorage.setItem("users", JSON.stringify(users));
 }
 
+// ================= LOGIN FUNCTION =================
 function loginUser(){
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value.trim();
+
+    if(!email || !password){
+        alert("Email dan password wajib diisi!");
+        return;
+    }
 
     const users = JSON.parse(localStorage.getItem("users")) || [];
     const user = users.find(u => u.email === email && u.password === password);
@@ -83,17 +99,13 @@ function loginUser(){
         return;
     }
 
-    // SIMPAN USER LOGIN
+    // simpan sesi login
     localStorage.setItem("currentUser", JSON.stringify(user));
 
-    // 🔁 REDIRECT KE HALAMAN SEBELUMNYA (JIKA ADA)
-    const redirect = localStorage.getItem("redirectAfterLogin");
-    if(redirect){
-        localStorage.removeItem("redirectAfterLogin");
-        window.location.href = redirect;
-    } else {
-        window.location.href = "landingpage.html";
-    }
+    // redirect ke halaman sebelumnya (jika ada)
+    const redirect = localStorage.getItem("redirectAfterLogin") || "landingpage.html";
+    localStorage.removeItem("redirectAfterLogin");
+    window.location.href = redirect;
 }
 </script>
 

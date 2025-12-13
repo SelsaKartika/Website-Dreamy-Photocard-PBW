@@ -3,161 +3,134 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard Admin - CRUD Photocard</title>
+<title>Admin Dashboard - Dreamy</title>
 
 <style>
-    body {
-        font-family: Arial, sans-serif;
-        background: #EDE7F6;
-        margin: 0;
-        padding: 0;
-    }
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f4f5fb;
+}
+.header{
+    background:#5865D9;
+    color:#fff;
+    padding:18px 25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.header button{
+    padding:8px 14px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+.logout{background:#ff6b6b;color:#fff}
 
-    header {
-        background: #7E57C2;
-        color: white;
-        padding: 15px;
-        text-align: center;
-        font-size: 22px;
-        font-weight: bold;
-    }
+.container{
+    max-width:1200px;
+    margin:30px auto;
+    padding:0 20px;
+}
+.section{
+    background:#fff;
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:30px;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+.section h3{margin-top:0}
 
-    .container {
-        width: 90%;
-        margin: 20px auto;
-        background: white;
-        padding: 20px;
-        border-radius: 12px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    }
+/* FORM */
+.form-group{
+    margin-bottom:10px;
+}
+input,select{
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+button.primary{
+    background:#5865D9;
+    color:#fff;
+}
+button.danger{
+    background:#ff6b6b;
+    color:#fff;
+}
+button.small{
+    padding:6px 10px;
+    font-size:12px;
+}
 
-    h2 {
-        text-align: center;
-        margin-bottom: 15px;
-        color: #5E35B1;
-    }
-
-    label {
-        font-weight: bold;
-        display: block;
-        margin: 8px 0 4px;
-    }
-
-    input, button {
-        width: 100%;
-        padding: 10px;
-        border-radius: 6px;
-        border: 1px solid #ccc;
-        margin-bottom: 12px;
-        font-size: 14px;
-    }
-
-    button {
-        background: #9575CD;
-        color: white;
-        border: none;
-        cursor: pointer;
-        font-weight: bold;
-    }
-
-    button:hover {
-        background: #7E57C2;
-    }
-
-    table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 15px;
-        font-size: 14px;
-    }
-
-    table, th, td {
-        border: 1px solid #ddd;
-    }
-
-    th {
-        background: #D1C4E9;
-        padding: 10px;
-        text-align: center;
-    }
-
-    td {
-        padding: 8px;
-        text-align: center;
-    }
-
-    img {
-        width: 55px;
-        height: 55px;
-        object-fit: cover;
-        border-radius: 8px;
-    }
-
-    .action-btn {
-        padding: 6px 10px;
-        border: none;
-        cursor: pointer;
-        color: white;
-        border-radius: 6px;
-    }
-
-    .edit {
-        background: #42A5F5;
-    }
-
-    .delete {
-        background: #E53935;
-    }
-
-    .top-buttons {
-        display: flex;
-        justify-content: space-between;
-        margin-bottom: 10px;
-    }
-
-    .back-btn {
-        background: #AB47BC;
-        width: auto;
-        padding: 8px 14px;
-    }
-
-    .logout-btn {
-        background: #D32F2F;
-        width: auto;
-        padding: 8px 14px;
-    }
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+th,td{
+    padding:10px;
+    border-bottom:1px solid #ddd;
+    font-size:14px;
+}
+th{background:#f0f2ff}
 </style>
-
 </head>
+
 <body>
 
-<header>DASHBOARD ADMIN</header>
+<div class="header">
+    <h2>🛠 Admin Dashboard</h2>
+    <button class="logout" onclick="logout()">Logout</button>
+</div>
 
 <div class="container">
-    
-    <div class="top-buttons">
-        <button class="back-btn" onclick="goToAdminProfile()">⬅ Profile Admin</button>
-        <button class="logout-btn" onclick="logout()">Logout</button>
+
+<!-- ADD PRODUCT -->
+<div class="section">
+    <h3>➕ Tambah Produk</h3>
+
+    <div class="form-group">
+        <input id="pid" placeholder="ID Produk (unik)">
+    </div>
+    <div class="form-group">
+        <input id="ptitle" placeholder="Nama Produk">
+    </div>
+    <div class="form-group">
+        <input id="pprice" type="number" placeholder="Harga (angka)">
+    </div>
+    <div class="form-group">
+        <input id="pimg" placeholder="Nama File Gambar">
+    </div>
+    <div class="form-group">
+        <select id="partist">
+            <option>ILLIT</option>
+            <option>ENHYPEN</option>
+            <option>LESSERAFIM</option>
+            <option>KIIIKIII</option>
+            <option>JENNIE</option>
+            <option>ROSE</option>
+            <option>JISOO</option>
+            <option>NCT DREAM</option>
+        </select>
     </div>
 
-    <h2>CRUD PHOTOCARD</h2>
+    <button class="primary" onclick="addProduct()">Tambah Produk</button>
+</div>
 
-    <label>Nama Photocard</label>
-    <input type="text" id="name">
-
-    <label>Harga</label>
-    <input type="number" id="price">
-
-    <label>Link Gambar</label>
-    <input type="text" id="image">
-
-    <button onclick="addProduct()">Tambah Photocard</button>
+<!-- PRODUCT LIST -->
+<div class="section">
+    <h3>📦 Daftar Produk</h3>
 
     <table>
         <thead>
             <tr>
-                <th>Gambar</th>
-                <th>Nama</th>
+                <th>No</th>
+                <th>Produk</th>
+                <th>Artist</th>
                 <th>Harga</th>
                 <th>Aksi</th>
             </tr>
@@ -166,89 +139,90 @@
     </table>
 </div>
 
+</div>
+
 <script>
-// Cek Role - jika bukan admin ➜ balik ke login
-let currentUser = JSON.parse(localStorage.getItem("loggedUser"));
-if (!currentUser || currentUser.role !== "admin") {
-    alert("Akses ditolak! Admin Only!");
-    window.location.href = "login.html";
+/* ================= ADMIN CHECK ================= */
+const admin = JSON.parse(localStorage.getItem("currentUser"));
+if(!admin || admin.role !== "admin"){
+    alert("Akses ditolak!");
+    window.location.href = "landingpage.html";
 }
 
-// Ambil data produk dari localStorage
+/* ================= INIT PRODUCT ================= */
 let products = JSON.parse(localStorage.getItem("products")) || [];
 
-function saveProducts() {
-    localStorage.setItem("products", JSON.stringify(products));
-}
-
-function loadTable() {
-    let table = document.getElementById("productTable");
+/* ================= RENDER ================= */
+function render(){
+    const table = document.getElementById("productTable");
     table.innerHTML = "";
 
-    products.forEach((prod, index) => {
+    products.forEach((p,i)=>{
         table.innerHTML += `
-        <tr>
-            <td><img src="${prod.image}"></td>
-            <td>${prod.name}</td>
-            <td>Rp ${prod.price}</td>
-            <td>
-                <button class="action-btn edit" onclick="editProduct(${index})">Edit</button>
-                <button class="action-btn delete" onclick="deleteProduct(${index})">Hapus</button>
-            </td>
-        </tr>
+            <tr>
+                <td>${i+1}</td>
+                <td>${p.title}</td>
+                <td>${p.artist}</td>
+                <td>Rp ${p.price.toLocaleString("id-ID")}</td>
+                <td>
+                    <button class="small" onclick="editProduct('${p.id}')">Edit</button>
+                    <button class="small danger" onclick="deleteProduct('${p.id}')">Hapus</button>
+                </td>
+            </tr>
         `;
     });
+
+    localStorage.setItem("products", JSON.stringify(products));
 }
+render();
 
-function addProduct() {
-    let name = document.getElementById("name").value;
-    let price = document.getElementById("price").value;
-    let image = document.getElementById("image").value;
+/* ================= ADD ================= */
+function addProduct(){
+    const id = pid.value.trim();
+    const title = ptitle.value.trim();
+    const price = parseInt(pprice.value);
+    const img = pimg.value.trim();
+    const artist = partist.value;
 
-    if (name === "" || price === "" || image === "") {
-        alert("Isi semua field!");
+    if(!id || !title || !price || !img){
+        alert("Data belum lengkap!");
         return;
     }
 
-    products.push({ name, price, image });
-    saveProducts();
-    loadTable();
+    if(products.find(p=>p.id===id)){
+        alert("ID sudah digunakan!");
+        return;
+    }
 
-    document.getElementById("name").value = "";
-    document.getElementById("price").value = "";
-    document.getElementById("image").value = "";
+    products.push({id,title,price,img,artist});
+    render();
+    pid.value=ptitle.value=pprice.value=pimg.value="";
 }
 
-function deleteProduct(index) {
-    if (confirm("Yakin hapus photocard?")) {
-        products.splice(index, 1);
-        saveProducts();
-        loadTable();
+/* ================= DELETE ================= */
+function deleteProduct(id){
+    if(!confirm("Hapus produk ini?")) return;
+    products = products.filter(p=>p.id!==id);
+    render();
+}
+
+/* ================= EDIT ================= */
+function editProduct(id){
+    const p = products.find(p=>p.id===id);
+    const newTitle = prompt("Nama Produk", p.title);
+    const newPrice = prompt("Harga", p.price);
+    if(newTitle && newPrice){
+        p.title = newTitle;
+        p.price = parseInt(newPrice);
+        render();
     }
 }
 
-function editProduct(index) {
-    let newName = prompt("Edit Nama:", products[index].name);
-    let newPrice = prompt("Edit Harga:", products[index].price);
-    let newImage = prompt("Edit Image URL:", products[index].image);
-
-    if (newName && newPrice && newImage) {
-        products[index] = { name: newName, price: newPrice, image: newImage };
-        saveProducts();
-        loadTable();
-    }
-}
-
-function goToAdminProfile() {
-    window.location.href = "profile-admin.html";
-}
-
-function logout() {
-    localStorage.removeItem("loggedUser");
+/* ================= LOGOUT ================= */
+function logout(){
+    localStorage.removeItem("currentUser");
     window.location.href = "login.html";
 }
-
-loadTable();
 </script>
 
 </body>
