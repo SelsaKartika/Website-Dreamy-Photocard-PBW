@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deskripsi Produk</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+        margin: 0;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .product-img img {
+        width: 100%;
+        border-radius: 10px;
+    }
+
+    .title {
+        font-size: 22px;
+        margin-top: 15px;
+        font-weight: bold;
+    }
+
+    .price {
+        font-size: 24px;
+        margin-top: 10px;
+        color: #333;
+        font-weight: bold;
+    }
+
+    .desc-title {
+        margin-top: 25px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    .buttons {
+        margin-top: 25px;
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+    }
+
+    .btn-cart, .btn-buy {
+        padding: 12px;
+        width: 100%;
+        border-radius: 8px;
+        border: none;
+        font-size: 17px;
+        cursor: pointer;
+    }
+
+    .btn-cart {
+        background: #e0e0e0;
+    }
+
+    .btn-buy {
+        background: #74d37d;
+        color: white;
+        font-weight: bold;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <div class="product-img" id="imageBox"></div>
+    <div class="title" id="titleBox"></div>
+    <div class="price" id="priceBox"></div>
+
+    <div class="desc-title">Produk Informasi</div>
+    <p id="descBox"></p>
+
+    <div class="buttons">
+        <button class="btn-cart">🛒 Tambah ke Keranjang</button>
+        <button class="btn-buy">Beli Sekarang!</button>
+    </div>
+</div>
+
+<script>
+    const data = {
+
+        dreamscape: {
+            img: "Dreamscape Album.jpg",
+            title: "NCT DREAM [DREAMSCAPE]",
+            price: "Rp 650.000",
+            desc: "Album terbaru NCT DREAM dengan konsep futuristik dan warna cerah."
+        },
+
+        gbttf: {
+            img: "Go Back To The Future Album.jpg",
+            title: "NCT DREAM [GBTTF]",
+            price: "Rp 820.000",
+            desc: "Album konsep time travel dengan photobook premium."
+        },
+
+        candy: {
+            img: "NCT DREAM Winter Special mini Album - 'Candy'.jpg",
+            title: "NCT DREAM [Candy]",
+            price: "Rp 289.800",
+            desc: "Versi remake dari lagu legendaris H.O.T."
+        },
+
+        illit_likeyou: {
+            img: "I'LL LIKE YOU.jpg",
+            title: "ILLIT [I'LL LIKE YOU]",
+            price: "Rp 380.800",
+            desc: "Album debut ILLIT dengan konsep fresh & youthful."
+        },
+
+        illit_superreal: {
+            img: "SuperRealMe.jpg",
+            title: "ILLIT [SUPER REAL ME]",
+            price: "Rp 860.800",
+            desc: "Album dengan visual aesthetic soft & dreamy."
+        },
+
+        almond_choco: {
+            img: "AlmondChocolate.jpg",
+            title: "ILLIT [Almond Chocolate]",
+            price: "Rp 540.000",
+            desc: "Special photocard bertema makanan manis."
+        },
+
+        crazy: {
+            img: "CRAZY.jpg",
+            title: "LESSERAFIM [CRAZY]",
+            price: "Rp 540.000",
+            desc: "Single powerful dari LE SSERAFIM."
+        },
+
+        daydream: {
+            img: "DAYDREAM.jpg",
+            title: "ENHYPEN [DAYDREAM]",
+            price: "Rp 840.000",
+            desc: "Album konsep dreamy & mysterious khas ENHYPEN."
+        },
+
+        jennie_youme: {
+            img: "JennieY&M.jpg",
+            title: "JENNIE [YOU & ME]",
+            price: "Rp 890.000",
+            desc: "Photocard iconic dari single YOU & ME."
+        },
+
+        rose_gone: {
+            img: "ROSE GONE.jpg",
+            title: "ROSÉ [GONE]",
+            price: "Rp 890.000",
+            desc: "Photocard dari single solo Rosé."
+        }
+
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const item = params.get("item");
+
+    const product = data[item];
+
+    document.getElementById("imageBox").innerHTML = `<img src="${product.img}">`;
+    document.getElementById("titleBox").innerText = product.title;
+    document.getElementById("priceBox").innerText = product.price;
+    document.getElementById("descBox").innerText = product.desc;
+
+</script>
+
+</body>
+</html>
