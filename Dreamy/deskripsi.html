@@ -14,49 +14,65 @@
 
     .container {
         max-width: 900px;
-        margin: auto;
+        margin: 30px auto;
         background: white;
         padding: 20px;
+        border-radius: 12px;
         box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .product-img {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 20px;
     }
 
     .product-img img {
         width: 100%;
+        max-width: 320px;
+        height: 420px;
+        object-fit: cover;
         border-radius: 10px;
     }
 
     .title {
         font-size: 22px;
-        margin-top: 15px;
         font-weight: bold;
+        margin-bottom: 8px;
     }
 
     .price {
         font-size: 24px;
-        margin-top: 10px;
         color: #333;
         font-weight: bold;
+        margin-bottom: 20px;
     }
 
     .desc-title {
-        margin-top: 25px;
         font-size: 18px;
         font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .info-list {
+        padding-left: 18px;
+        color: #444;
+        line-height: 1.7;
+        font-size: 14px;
     }
 
     .buttons {
         margin-top: 25px;
         display: flex;
-        justify-content: space-between;
         gap: 15px;
     }
 
     .btn-cart, .btn-buy {
-        padding: 12px;
+        padding: 14px;
         width: 100%;
         border-radius: 8px;
         border: none;
-        font-size: 17px;
+        font-size: 16px;
         cursor: pointer;
     }
 
@@ -69,111 +85,108 @@
         color: white;
         font-weight: bold;
     }
-</style>
 
+    .not-found {
+        text-align: center;
+        font-size: 18px;
+        color: #888;
+    }
+</style>
 </head>
+
 <body>
 
-<div class="container">
-
-    <div class="product-img" id="imageBox"></div>
-    <div class="title" id="titleBox"></div>
-    <div class="price" id="priceBox"></div>
-
-    <div class="desc-title">Produk Informasi</div>
-    <p id="descBox"></p>
-
-    <div class="buttons">
-        <button class="btn-cart">🛒 Tambah ke Keranjang</button>
-        <button class="btn-buy">Beli Sekarang!</button>
-    </div>
-</div>
+<div class="container" id="content"></div>
 
 <script>
-    const data = {
+const infoText = [
+    "Gambar photocard hanya digunakan untuk identifikasi produk.",
+    "Gambar dapat berbeda dengan photocard asli yang diterima.",
+    "Harga berlaku untuk 1 lembar photocard.",
+    "Photocard merupakan official/original dari album atau merchandise resmi.",
+    "Periksa detail produk sebelum membeli.",
+    "Produk tidak dapat dikembalikan kecuali terdapat kesalahan pengiriman."
+];
 
-        dreamscape: {
-            img: "Dreamscape Album.jpg",
-            title: "NCT DREAM [DREAMSCAPE]",
-            price: "Rp 650.000",
-            desc: "Album terbaru NCT DREAM dengan konsep futuristik dan warna cerah."
-        },
+const products = {
+    notcuteanymore_wonhee: {
+        img: "WONHEE 2.jpeg",
+        title: "ILLIT WONHEE [Not Cute Anymore]",
+        price: "Rp 860.800"
+    },
+    notcuteanymore_minju: {
+        img: "MINJU 2.jpeg",
+        title: "ILLIT MINJU [Not Cute Anymore]",
+        price: "Rp 660.800"
+    },
+    notcuteanymore_yunah: {
+        img: "YUNAH 2.jpeg",
+        title: "ILLIT YUNAH [Not Cute Anymore]",
+        price: "Rp 670.800"
+    },
+    desireunleash_sunghoon: {
+        img: "SUNGHOON  'DESIRE  UNLEASH'.jpeg",
+        title: "ENHYPEN SUNGHOON [DESIRE:UNLEASH]",
+        price: "Rp 990.800"
+    },
+    desireunleash_jake: {
+        img: "JAKE  'DESIRE  UNLEASH'.jpeg",
+        title: "ENHYPEN JAKE [DESIRE:UNLEASH]",
+        price: "Rp 990.800"
+    },
+    desireunleash_sunghoon_makever: {
+        img: "SUNGHOON MAKE Ver..jpeg",
+        title: "ENHYPEN SUNGHOON [MAKE Ver.]",
+        price: "Rp 1.200.000"
+    },
+    desireunleash_jake_makever: {
+        img: "JAKE MAKE Ver..jpeg",
+        title: "ENHYPEN JAKE [MAKE Ver.]",
+        price: "Rp 990.900"
+    },
+    sg26kiiikiii_leesol: {
+        img: "LEESOL SG26.jpg",
+        title: "KiiiKiii LEESOL [2026 SEASON'S GREETINGS]",
+        price: "Rp 190.900"
+    },
+    sg26kiiikiii_sui: {
+        img: "SUI SG26.jpg",
+        title: "KiiiKiii SUI [2026 SEASON'S GREETINGS]",
+        price: "Rp 190.900"
+    },
+    jennie_mantra: {
+        img: "Jennie Mantra.jpg",
+        title: "JENNIE Mantra Photocard",
+        price: "Rp 295.000"
+    }
+};
 
-        gbttf: {
-            img: "Go Back To The Future Album.jpg",
-            title: "NCT DREAM [GBTTF]",
-            price: "Rp 820.000",
-            desc: "Album konsep time travel dengan photobook premium."
-        },
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+const product = products[id];
+const content = document.getElementById("content");
 
-        candy: {
-            img: "NCT DREAM Winter Special mini Album - 'Candy'.jpg",
-            title: "NCT DREAM [Candy]",
-            price: "Rp 289.800",
-            desc: "Versi remake dari lagu legendaris H.O.T."
-        },
+if (!product) {
+    content.innerHTML = `<div class="not-found">Produk tidak ditemukan.</div>`;
+} else {
+    content.innerHTML = `
+        <div class="product-img">
+            <img src="${product.img}" alt="${product.title}">
+        </div>
+        <div class="title">${product.title}</div>
+        <div class="price">${product.price}</div>
 
-        illit_likeyou: {
-            img: "I'LL LIKE YOU.jpg",
-            title: "ILLIT [I'LL LIKE YOU]",
-            price: "Rp 380.800",
-            desc: "Album debut ILLIT dengan konsep fresh & youthful."
-        },
+        <div class="desc-title">Informasi Produk</div>
+        <ul class="info-list">
+            ${infoText.map(item => `<li>${item}</li>`).join("")}
+        </ul>
 
-        illit_superreal: {
-            img: "SuperRealMe.jpg",
-            title: "ILLIT [SUPER REAL ME]",
-            price: "Rp 860.800",
-            desc: "Album dengan visual aesthetic soft & dreamy."
-        },
-
-        almond_choco: {
-            img: "AlmondChocolate.jpg",
-            title: "ILLIT [Almond Chocolate]",
-            price: "Rp 540.000",
-            desc: "Special photocard bertema makanan manis."
-        },
-
-        crazy: {
-            img: "CRAZY.jpg",
-            title: "LESSERAFIM [CRAZY]",
-            price: "Rp 540.000",
-            desc: "Single powerful dari LE SSERAFIM."
-        },
-
-        daydream: {
-            img: "DAYDREAM.jpg",
-            title: "ENHYPEN [DAYDREAM]",
-            price: "Rp 840.000",
-            desc: "Album konsep dreamy & mysterious khas ENHYPEN."
-        },
-
-        jennie_youme: {
-            img: "JennieY&M.jpg",
-            title: "JENNIE [YOU & ME]",
-            price: "Rp 890.000",
-            desc: "Photocard iconic dari single YOU & ME."
-        },
-
-        rose_gone: {
-            img: "ROSE GONE.jpg",
-            title: "ROSÉ [GONE]",
-            price: "Rp 890.000",
-            desc: "Photocard dari single solo Rosé."
-        }
-
-    };
-
-    const params = new URLSearchParams(window.location.search);
-    const item = params.get("item");
-
-    const product = data[item];
-
-    document.getElementById("imageBox").innerHTML = `<img src="${product.img}">`;
-    document.getElementById("titleBox").innerText = product.title;
-    document.getElementById("priceBox").innerText = product.price;
-    document.getElementById("descBox").innerText = product.desc;
-
+        <div class="buttons">
+            <button class="btn-cart">🛒 Tambah ke Keranjang</button>
+            <button class="btn-buy">Beli Sekarang</button>
+        </div>
+    `;
+}
 </script>
 
 </body>
