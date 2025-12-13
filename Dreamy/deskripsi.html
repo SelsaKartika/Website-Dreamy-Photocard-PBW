@@ -6,91 +6,82 @@
 <title>Deskripsi Produk</title>
 
 <style>
-    body {
-        font-family: Arial, sans-serif;
-        background: #f5f5f5;
-        margin: 0;
-    }
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    margin: 0;
+}
 
-    .container {
-        max-width: 900px;
-        margin: 30px auto;
-        background: white;
-        padding: 20px;
-        border-radius: 12px;
-        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-    }
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
 
-    .product-img {
-        display: flex;
-        justify-content: center;
-        margin-bottom: 20px;
-    }
+.product-img {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
 
-    .product-img img {
-        width: 100%;
-        max-width: 320px;
-        height: 420px;
-        object-fit: cover;
-        border-radius: 10px;
-    }
+.product-img img {
+    max-width: 300px;
+    height: auto;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
 
-    .title {
-        font-size: 22px;
-        font-weight: bold;
-        margin-bottom: 8px;
-    }
+.title {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
 
-    .price {
-        font-size: 24px;
-        color: #333;
-        font-weight: bold;
-        margin-bottom: 20px;
-    }
+.price {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
 
-    .desc-title {
-        font-size: 18px;
-        font-weight: bold;
-        margin-bottom: 10px;
-    }
+.desc-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
 
-    .info-list {
-        padding-left: 18px;
-        color: #444;
-        line-height: 1.7;
-        font-size: 14px;
-    }
+.info-list {
+    padding-left: 18px;
+    line-height: 1.7;
+    font-size: 14px;
+}
 
-    .buttons {
-        margin-top: 25px;
-        display: flex;
-        gap: 15px;
-    }
+.buttons {
+    margin-top: 25px;
+    display: flex;
+    gap: 15px;
+}
 
-    .btn-cart, .btn-buy {
-        padding: 14px;
-        width: 100%;
-        border-radius: 8px;
-        border: none;
-        font-size: 16px;
-        cursor: pointer;
-    }
+.btn-cart, .btn-buy {
+    padding: 14px;
+    width: 100%;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
 
-    .btn-cart {
-        background: #e0e0e0;
-    }
+.btn-cart { background: #e0e0e0; }
+.btn-buy { background: #74d37d; color: white; font-weight: bold; }
 
-    .btn-buy {
-        background: #74d37d;
-        color: white;
-        font-weight: bold;
-    }
-
-    .not-found {
-        text-align: center;
-        font-size: 18px;
-        color: #888;
-    }
+.not-found {
+    text-align: center;
+    font-size: 18px;
+    color: #999;
+}
 </style>
 </head>
 
@@ -109,83 +100,102 @@ const infoText = [
 ];
 
 const products = {
-    notcuteanymore_wonhee: {
-        img: "WONHEE 2.jpeg",
-        title: "ILLIT WONHEE [Not Cute Anymore]",
-        price: "Rp 860.800"
-    },
-    notcuteanymore_minju: {
-        img: "MINJU 2.jpeg",
-        title: "ILLIT MINJU [Not Cute Anymore]",
-        price: "Rp 660.800"
-    },
-    notcuteanymore_yunah: {
-        img: "YUNAH 2.jpeg",
-        title: "ILLIT YUNAH [Not Cute Anymore]",
-        price: "Rp 670.800"
-    },
-    desireunleash_sunghoon: {
-        img: "SUNGHOON  'DESIRE  UNLEASH'.jpeg",
-        title: "ENHYPEN SUNGHOON [DESIRE:UNLEASH]",
-        price: "Rp 990.800"
-    },
-    desireunleash_jake: {
-        img: "JAKE  'DESIRE  UNLEASH'.jpeg",
-        title: "ENHYPEN JAKE [DESIRE:UNLEASH]",
-        price: "Rp 990.800"
-    },
-    desireunleash_sunghoon_makever: {
-        img: "SUNGHOON MAKE Ver..jpeg",
-        title: "ENHYPEN SUNGHOON [MAKE Ver.]",
-        price: "Rp 1.200.000"
-    },
-    desireunleash_jake_makever: {
-        img: "JAKE MAKE Ver..jpeg",
-        title: "ENHYPEN JAKE [MAKE Ver.]",
-        price: "Rp 990.900"
-    },
-    sg26kiiikiii_leesol: {
-        img: "LEESOL SG26.jpg",
-        title: "KiiiKiii LEESOL [2026 SEASON'S GREETINGS]",
-        price: "Rp 190.900"
-    },
-    sg26kiiikiii_sui: {
-        img: "SUI SG26.jpg",
-        title: "KiiiKiii SUI [2026 SEASON'S GREETINGS]",
-        price: "Rp 190.900"
-    },
-    jennie_mantra: {
-        img: "Jennie Mantra.jpg",
-        title: "JENNIE Mantra Photocard",
-        price: "Rp 295.000"
-    }
+
+    /* ================= ILLIT ================= */
+    illit_wonhee_puppylove:{img:"WONHEE 1.jpeg",title:"WONHEE ILLIT Puppy Love Photocard",price:"Rp 255.000"},
+    illit_wonhee_notcute:{img:"WONHEE 2.jpeg",title:"WONHEE ILLIT Not Cute Photocard",price:"Rp 255.000"},
+    illit_yunah_puppylove:{img:"YUNAH 1.jpeg",title:"YUNAH ILLIT Puppy Love Photocard",price:"Rp 165.000"},
+    illit_yunah_notcute:{img:"YUNAH 2.jpeg",title:"YUNAH ILLIT Not Cute Photocard",price:"Rp 165.000"},
+    illit_minju_puppylove:{img:"MINJU 1.jpeg",title:"MINJU ILLIT Puppy Love Photocard",price:"Rp 198.000"},
+    illit_minju_notcute:{img:"MINJU 2.jpeg",title:"MINJU ILLIT Not Cute Photocard",price:"Rp 198.000"},
+    illit_moka_puppylove:{img:"MOKA 1.jpeg",title:"MOKA ILLIT Puppy Love Photocard",price:"Rp 118.000"},
+    illit_moka_notcute:{img:"MOKA 2.jpeg",title:"MOKA ILLIT Not Cute Photocard",price:"Rp 118.000"},
+    illit_iroha_puppylove:{img:"IROHA 1.jpeg",title:"IROHA ILLIT Puppy Love Photocard",price:"Rp 148.000"},
+    illit_iroha_notcute:{img:"IROHA 2.jpeg",title:"IROHA ILLIT Not Cute Photocard",price:"Rp 148.000"},
+    illit_wonhee_minju_notcute:{img:"WONJU 1.jpeg",title:"WONHEE & MINJU ILLIT Unit Photocard",price:"Rp 548.000"},
+    illit_moka_iroha_unit:{img:"IMO 1.jpg",title:"MOKA & IROHA ILLIT Unit Photocard",price:"Rp 348.000"},
+
+    /* ================= ENHYPEN ================= */
+    desireunleash_sunghoon:{img:"SUNGHOON  'DESIRE  UNLEASH'.jpeg",title:"ENHYPEN SUNGHOON [DESIRE:UNLEASH]",price:"Rp 990.800"},
+    desireunleash_jake:{img:"JAKE  'DESIRE  UNLEASH'.jpeg",title:"ENHYPEN JAKE [DESIRE:UNLEASH]",price:"Rp 990.800"},
+    desireunleash_sunghoon_makever:{img:"SUNGHOON MAKE Ver..jpeg",title:"ENHYPEN SUNGHOON [MAKE Ver.]",price:"Rp 1.200.000"},
+    desireunleash_jake_makever:{img:"JAKE MAKE Ver..jpeg",title:"ENHYPEN JAKE [MAKE Ver.]",price:"Rp 990.900"},
+
+    /* ================= LESSERAFIM ================= */
+    lesserafim_chaewon_compactbites:{img:"CHAEWON 1.jpeg",title:"CHAEWON LESSERAFIM COMPACT BITES Photocard",price:"Rp 190.000"},
+    lesserafim_chaewon_photosketch_v1:{img:"CHAEWON 2.jpeg",title:"CHAEWON LESSERAFIM Photo Sketch Ver.1",price:"Rp 190.000"},
+    lesserafim_chaewon_behind:{img:"CHAEWON 3.jpeg",title:"CHAEWON LESSERAFIM Behind Photo Sketch",price:"Rp 190.000"},
+    lesserafim_chaewon_photosketch_v2:{img:"CHAEWON 4.jpeg",title:"CHAEWON LESSERAFIM Photo Sketch Ver.2",price:"Rp 190.000"},
+    lesserafim_chaewon_knockingbasil:{img:"CHAEWON 5.jpeg",title:"CHAEWON LESSERAFIM Knocking Basil",price:"Rp 190.000"},
+    lesserafim_chaewon_jacket:{img:"CHAEWON 6.jpeg",title:"CHAEWON LESSERAFIM Jacket Photo",price:"Rp 190.000"},
+    lesserafim_sakura_compactbites:{img:"SAKURA 1.jpeg",title:"SAKURA LESSERAFIM COMPACT BITES",price:"Rp 178.000"},
+    lesserafim_sakura_photosketch_v1:{img:"SAKURA 2.jpeg",title:"SAKURA LESSERAFIM Photo Sketch Ver.1",price:"Rp 178.000"},
+    lesserafim_sakura_behind:{img:"SAKURA 3.jpeg",title:"SAKURA LESSERAFIM Behind Photo",price:"Rp 178.000"},
+    lesserafim_sakura_photosketch_v2:{img:"SAKURA 4.jpeg",title:"SAKURA LESSERAFIM Photo Sketch Ver.2",price:"Rp 178.000"},
+    lesserafim_sakura_knockingbasil:{img:"SAKURA 5.jpeg",title:"SAKURA LESSERAFIM Knocking Basil",price:"Rp 178.000"},
+    lesserafim_sakura_jacket:{img:"SAKURA 6.jpeg",title:"SAKURA LESSERAFIM Jacket Photo",price:"Rp 178.000"},
+    lesserafim_ot5_weirdgarlic:{img:"LESSERAFIM 0T5.jpeg",title:"LESSERAFIM OT5 Weird Garlic",price:"Rp 890.000"},
+    lesserafim_ot5_compactbites:{img:"LESSERAFIM OT5.2.jpeg",title:"LESSERAFIM OT5 Compact Bites",price:"Rp 890.000"},
+
+    /* ================= KiiiKiii ================= */
+    sg26kiiikiii_leesol:{img:"LEESOL SG26.jpg",title:"KiiiKiii LEESOL Season’s Greetings 2026",price:"Rp 190.900"},
+    sg26kiiikiii_sui:{img:"SUI SG26.jpg",title:"KiiiKiii SUI Season’s Greetings 2026",price:"Rp 190.900"},
+
+    /* ================= JENNIE ================= */
+    jennie_mantra:{img:"Jennie Mantra.jpg",title:"JENNIE [MANTRA] Photocard",price:"Rp 295.000"},
+    jennie_likejennie:{img:"Jennie Like Jennie.jpg",title:"JENNIE [LIKE JENNIE] Photocard",price:"Rp 520.000"},
+    jennie_lovehangover:{img:"Jennie Love Hangover.jpg",title:"JENNIE [LOVE HANGOVER] Photocard",price:"Rp 850.000"},
+    jennie_ruby:{img:"Jennie Ruby Jane.jpg",title:"JENNIE [RUBY JANE] Photocard",price:"Rp 385.000"},
+    jennie_youandme:{img:"Jennie Y&M.jpg",title:"JENNIE [YOU & ME] Photocard",price:"Rp 225.000"},
+
+    /* ================= ROSÉ ================= */
+    rose_r_special:{img:"ROSÉ -R- SPECIAL EDITION.jpg",title:"ROSÉ -R- Special Edition",price:"Rp 810.000"},
+    rose_dazed_clean:{img:"ROSÉ DAZED KOREA [CLEAN VER.].jpg",title:"ROSÉ Dazed Korea Clean Ver.",price:"Rp 610.000"},
+    rose_sg24:{img:"ROSÉ 2024 SEASON'S GREETINGS.jpg",title:"ROSÉ Season’s Greetings 2024",price:"Rp 710.000"},
+
+    /* ================= JISOO ================= */
+    jisoo_me_special:{img:"JISOO - [ME] - PHOTOBOOK SPECIAL EDITION.jpg",title:"JISOO [ME] Special Edition",price:"Rp 910.000"},
+    jisoo_flower_clear:{img:"JISOO ‘꽃(FLOWER)’ LYRIC POSTER (Clear Ver.).jpg",title:"JISOO FLOWER Clear Ver.",price:"Rp 510.000"},
+
+    /* ================= NCT DREAM ================= */
+    nctdream_jisung_bringiton:{img:"JISUNG 2.jpg",title:"NCT DREAM JISUNG Bring It On",price:"Rp 165.000"},
+    nctdream_chenle_bringiton:{img:"CHENLE 2.jpg",title:"NCT DREAM CHENLE Bring It On",price:"Rp 595.000"},
+    nctdream_jeno_bringiton:{img:"JENO 2.jpg",title:"NCT DREAM JENO Bring It On",price:"Rp 195.000"},
+    nctdream_mark_bringiton:{img:"MARK 1.jpg",title:"NCT DREAM MARK Bring It On",price:"Rp 265.000"},
+    nctdream_renjun_beatitup:{img:"RENJUN 1.jpg",title:"NCT DREAM RENJUN Beat It Up",price:"Rp 115.000"},
+    nctdream_jeno_beatitup:{img:"JENO 1.jpg",title:"NCT DREAM JENO Beat It Up",price:"Rp 265.000"},
+    nctdream_jaemin_beatitup:{img:"JAEMIN 1.jpg",title:"NCT DREAM JAEMIN Beat It Up",price:"Rp 315.000"},
+    nctdream_chenle_beatitup:{img:"CHENLE 1.jpg",title:"NCT DREAM CHENLE Beat It Up",price:"Rp 215.000"}
 };
 
-const params = new URLSearchParams(window.location.search);
-const id = params.get("id");
+/* ================= RENDER PRODUK ================= */
+const id = new URLSearchParams(window.location.search).get("id");
 const product = products[id];
 const content = document.getElementById("content");
 
-if (!product) {
-    content.innerHTML = `<div class="not-found">Produk tidak ditemukan.</div>`;
-} else {
-    content.innerHTML = `
-        <div class="product-img">
-            <img src="${product.img}" alt="${product.title}">
-        </div>
-        <div class="title">${product.title}</div>
-        <div class="price">${product.price}</div>
+content.innerHTML = product ? `
+    <div class="product-img"><img src="${product.img}" alt="${product.title}"></div>
+    <div class="title">${product.title}</div>
+    <div class="price">${product.price}</div>
+    <div class="desc-title">Informasi Produk</div>
+    <ul class="info-list">${infoText.map(i=>`<li>${i}</li>`).join("")}</ul>
+    <div class="buttons">
+        <button class="btn-cart" onclick="requireLogin('cart')">🛒 Tambah ke Keranjang</button>
+        <button class="btn-buy" onclick="requireLogin('buy')">Beli Sekarang</button>
+    </div>
+` : `<div class="not-found">Produk tidak ditemukan.</div>`;
 
-        <div class="desc-title">Informasi Produk</div>
-        <ul class="info-list">
-            ${infoText.map(item => `<li>${item}</li>`).join("")}
-        </ul>
+/* ================= LOGIN CHECK ================= */
+function requireLogin(action){
+    const user = JSON.parse(localStorage.getItem("currentUser"));
+    if(!user){
+        localStorage.setItem("redirectAfterLogin", window.location.href);
+        alert("Silakan login terlebih dahulu.");
+        window.location.href = "login.html";
+        return;
+    }
 
-        <div class="buttons">
-            <button class="btn-cart">🛒 Tambah ke Keranjang</button>
-            <button class="btn-buy">Beli Sekarang</button>
-        </div>
-    `;
+    alert(action === "cart" ? "Produk ditambahkan ke keranjang!" : "Lanjut ke pembayaran...");
 }
 </script>
 
